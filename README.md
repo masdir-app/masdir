@@ -4,11 +4,29 @@
 
 Windows용 파일 관리자 (64비트)
 
+![MAs dir 메인 화면](main.png)
+
+![버전 중복 정리](cleanup.png)
+
 - 2·3분할 창, 탭, 폴더 트리
 - 문서·이미지·도면 미리보기
 - 파일 이름·문서 본문 검색, 버전 중복 정리
 - 일괄 이름 변경, 이미지 일괄 리사이즈, 실행 취소
 - 6개 언어
+
+## 테마 · Themes
+
+**프리시전 인디고 · 다크** (Precision Indigo, Dark)
+
+![프리시전 인디고 다크 테마](theme_indigo_dark.png)
+
+**퓨어 드래프트 · 라이트** (Pure Draft, Light)
+
+![퓨어 드래프트 라이트 테마](theme_pure_light.png)
+
+**웜 아뜰리에 · 라이트** (Warm Atelier, Light)
+
+![웜 아뜰리에 라이트 테마](theme_warm_light.png)
 
 ## 내려받기
 [최신 버전](https://github.com/masdir-app/masdir/releases/latest)에서 `MAsDir-Setup-버전.exe`를 받으세요. (첫 버전 준비 중)
