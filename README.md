@@ -35,8 +35,13 @@ Windows용 파일 관리자 (64비트)
 
 30일 동안 무료로 체험할 수 있습니다.
 
+## 구매와 환불
+결제는 Polar(판매 대행자)에서 처리합니다. 결제일부터 14일 이내에 요청하면 전액 환불하고 라이선스를 해지합니다. 법령이 보장하는 소비자의 권리는 제한되지 않습니다.
+
+[사용권 계약](EULA_ko.md) · [개인정보처리방침](개인정보처리방침_ko.md)
+
 ## 문의
-masdir.app@gmail.com
+masdir.app@gmail.com (문의는 이메일로 받습니다)
 
 ---
 
@@ -56,6 +61,11 @@ Get `MAsDir-Setup-<version>.exe` from the [latest release](https://github.com/ma
 If Windows shows "Windows protected your PC", click **More info → Run anyway**. The installer is not code-signed yet.
 
 Free 30-day trial.
+
+### Purchase & refunds
+Payments are handled by Polar (Merchant of Record). A full refund is given when requested within 14 days of purchase, and the license is then revoked. This does not limit your statutory consumer rights.
+
+[License Agreement](EULA_en.md) · [Privacy Policy](PrivacyPolicy_en.md)
 
 ### Contact
 masdir.app@gmail.com
