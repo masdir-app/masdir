@@ -37,6 +37,14 @@
   ol { padding-left:20px; }
   details { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-bottom:10px; }
   summary { font-weight:700; cursor:pointer; }
+  .warns { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-top:16px; align-items:start; }
+  .warns figure { margin:0; } .warns figcaption { font-size:14px; color:var(--sub); margin-top:6px; }
+  .dlg { background:#fff; border:1px solid #b9b9b5; border-radius:8px; overflow:hidden; font-size:14px; line-height:1.6; box-shadow:0 4px 14px rgba(0,0,0,.08); }
+  .dlg.blue { background:#0b63c4; color:#fff; border-color:#0b63c4; }
+  .dlg .t { padding:8px 14px; border-bottom:1px solid #e5e5e2; font-size:13px; } .dlg.blue .t { border:0; }
+  .dlg .b { padding:14px; } .dlg .f { display:flex; justify-content:flex-end; gap:8px; padding:0 14px 14px; }
+  .dlg .k { border:1px solid #b9b9b5; border-radius:4px; padding:4px 18px; } .dlg.blue .k { border-color:#fff; }
+  .dlg .hit { outline:3px solid #e8590c; outline-offset:2px; font-weight:700; }
   footer { margin-top:64px; padding:28px 0 40px; border-top:1px solid var(--line); color:var(--sub); font-size:14px; }
   .lang { text-align:right; font-size:14px; padding-top:12px; } .lang a { color:var(--sub); }
 </style>
@@ -106,10 +114,23 @@
     <li>Click <b>Try free for 30 days</b> and the installer (MAsDir-Setup.exe) downloads right away.</li>
     <li>Run the file.</li>
     <li>If the blue "Windows protected your PC" window appears, click <b>More info &rarr; Run anyway</b>.</li>
+    <li>If an "Open File - Security Warning" window appears, click <b>Run</b>.</li>
   </ol>
   <p class="note">Windows shows this notice for programs that are not yet widely used. Make sure the file came from this page before you run it.</p>
 
-  <h2>Questions</h2>
+  <div class="warns">
+    <figure>
+      <div class="dlg blue"><div class="t">&nbsp;</div><div class="b"><b style="font-size:20px">Windows protected your PC</b><br><br>Click <span class="hit">More info</span> to show the Run button.</div><div class="f"><span class="k">Don't run</span></div></div>
+      <figcaption>① Blue window: <b>More info → Run anyway</b></figcaption>
+    </figure>
+    <figure>
+      <div class="dlg"><div class="t">Open File - Security Warning</div><div class="b"><b>The publisher could not be verified. Are you sure you want to run this software?</b><br>Name: MAsDir-Setup.exe<br>Publisher: Unknown Publisher</div><div class="f"><span class="k hit">Run</span><span class="k">Cancel</span></div></div>
+      <figcaption>② White window: <b>Run</b></figcaption>
+    </figure>
+  </div>
+  <p class="note">You may see both windows, one of them, or neither. The publisher shows as "Unknown Publisher" because the program is not code-signed yet.</p>
+
+<h2>Questions</h2>
   <details><summary>Do I have to give up Windows Explorer?</summary><p>No. You can use both. If you like, you can set MAs dir as the default file manager in Settings.</p></details>
   <details><summary>Is there a monthly fee?</summary><p>No. You pay once.</p></details>
   <details><summary>What happens after 30 days?</summary><p>Some features, such as copying, moving, deleting and preview, are limited. Browsing folders and opening files stay free, and your files are never locked.</p></details>
