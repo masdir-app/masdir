@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — MAs dir</title>
+<style>
+  body { margin:0; background:#f7f7f5; color:#1f2328; font-family:"Pretendard","Segoe UI","Malgun Gothic",sans-serif; line-height:1.75; }
+  main { max-width:760px; margin:0 auto; padding:24px 20px 60px; }
+  h1 { font-size:28px; } h2 { font-size:20px; margin-top:36px; } h3 { font-size:17px; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; min-width:560px; font-size:14px; background:#fff; }
+  th, td { border:1px solid #e2e2de; padding:8px 10px; text-align:left; vertical-align:top; }
+  code { font-size:13px; word-break:break-all; }
+  a { color:#1f6f72; }
+</style>
+</head>
+<body>
+<main>
+<p><a href="index_en.html">&larr; Home</a></p>
+<h1>MAs dir Privacy Policy</h1>
+<p><b>Product</b>: MAs dir<br></p>
+<p><b>Contact</b>: masdir.app@gmail.com<br></p>
+<p><b>Data Controller</b>: MA Studio<br></p>
+<p><b>Last Updated</b>: 2026-12-28</p>
+<hr>
+<h2>1. Zero Telemetry Principle</h2>
+<p>MAs dir does <b>not</b> collect, log, or upload your file paths, file contents, search queries, favorites, or usage analytics to any remote server. There are no ad networks, tracking SDKs, or background crash uploaders.</p>
+<h2>2. Information Processed</h2>
+<p>Only the following data is stored locally or transmitted strictly when needed:</p>
+<ol>
+<li><b>Local Preferences</b>: Settings, tabs, and favorites are stored locally in <code>%AppData%\MAs dir\settings.json</code> and never leave your PC.
+</li>
+<li><b>Trial &amp; License State (Local)</b>: Encrypted trial timestamps and license state are stored in HKCU Registry and <code>%LocalAppData%\MAs dir\</code> (<code>trial.dat</code>, <code>license.dat</code>).
+</li>
+<li><b>License Activation / Validation / Deactivation (HTTPS to <code>api.polar.sh</code>)</b>: Only when <code>PolarOrganizationId</code> is configured in a commercial build and you activate, validate, or deactivate a key, MAs dir transmits your license key (<code>key</code>), <code>organization_id</code>, <code>activation_id</code>, device label (<code>label</code>, e.g. <code>Windows PC (XXXXXX)</code> derived from the hash prefix), <b>a one-way SHA-256 device identifier (<code>meta.device_hash</code> computed from Windows <code>MachineGuid</code> + User <code>SID</code>, excluding computer name)</b>, and <code>meta.app</code> (<code>"MAs dir"</code>) to enforce the seat limit specified in your purchased license.
+</li>
+<li><b>Update Check (HTTPS GET)</b>: When <code>AppConfig.UpdateManifestUrl</code> is configured, MAs dir fetches <code>latest.json</code> over HTTPS-only requests/redirects using a <code>MAsDir/x.x.x.x</code> User-Agent header. GitHub receives your IP address as part of the connection.
+</li>
+<li><b>Local Integrations</b>:
+<ul>
+<li><b>AI Bridge (MCP)</b>: Operates strictly over local user-scoped Named Pipe (<code>MAsDir_MCP_Pipe</code>) and local stdio (the connection mode <code>MAs dir.exe --mcp</code>, launched by your AI app) without outbound network connections.
+</li>
+<li><b>Browser Extension (<code>MAs dir Web Drop</code>)</b>: Required host permissions are limited strictly to <b>6 supported webmail providers</b> (<code>mail.google.com</code>, <code>mail.naver.com</code>, <code>mail.daum.net</code>, <code>mail.kakao.com</code>, <code>outlook.office.com</code>, <code>outlook.live.com</code> and their attachment CDNs) plus local loopback <code>127.0.0.1:47921</code>. Broad <code>https://<i>/</i></code> access is configured strictly as an <b>optional permission (<code>optional_host_permissions</code>)</b> and becomes active only if explicitly granted by the user; downloaded attachments are sent solely to your local <code>127.0.0.1:47921</code> endpoint and never uploaded to third-party servers.
+</li></ul>
+</li></ol>
+<h2>3. Payment Information</h2>
+<p>All checkout and billing data (payment methods, email, invoices) are handled directly by <b>Polar.sh</b> as Merchant of Record. The MAs dir desktop app never sees or stores payment credentials.</p>
+<h2>4. Processing by Third Parties &amp; International Transfer</h2>
+<p>Data is transferred outside Korea as described below. The legal basis in each case is Article 28-8(1)(3) of the Personal Information Protection Act of Korea (processing or storage needed to conclude or perform a contract).</p>
+<h3>4-1. Polar (payments and licensing)</h3>
+<ul>
+<li><b>Recipient</b>: Polar Software, Inc. (privacy@polar.sh)
+</li>
+<li><b>Countries</b>: the United States and other countries where Polar operates servers
+</li>
+<li><b>Items</b>: license key, organization ID, activation ID, device label, device hash, app identifier
+</li>
+<li><b>When and how</b>: sent over HTTPS when you activate, validate or deactivate a key
+</li>
+<li><b>Purpose</b>: license issuing, verification and seat limits
+</li>
+<li><b>Retention</b>: for the term of the license agreement and 3 years after it ends (longer if required by law)
+</li>
+<li><b>Refusal</b>: you may choose not to register a key, or ask us by email to stop. Licensed features are then unavailable; the trial and free features still work.
+</li></ul>
+<h3>4-2. Google (storage of email inquiries)</h3>
+<ul>
+<li><b>Recipient</b>: Google LLC (privacy: https://policies.google.com/privacy)
+</li>
+<li><b>Countries</b>: the United States and other countries where Google has data centers
+</li>
+<li><b>Items</b>: email address, message, attachments
+</li>
+<li><b>When and how</b>: sent over the network when you exchange email with us
+</li>
+<li><b>Purpose</b>: keeping inquiry, refund and deactivation email (Gmail)
+</li>
+<li><b>Retention</b>: 3 years
+</li>
+<li><b>Refusal</b>: do not email us; we then cannot handle your inquiry by email.
+</li></ul>
+<h3>4-3. GitHub (update check)</h3>
+<ul>
+<li><b>Recipient</b>: GitHub, Inc. (privacy@github.com)
+</li>
+<li><b>Country</b>: the United States
+</li>
+<li><b>Items</b>: IP address, app version
+</li>
+<li><b>When and how</b>: sent over HTTPS when the app checks for or downloads an update
+</li>
+<li><b>Purpose</b>: checking for new versions and delivering the installer
+</li>
+<li><b>Retention</b>: as set out in GitHub's privacy statement
+</li>
+<li><b>Refusal</b>: turn off the automatic update check in the <b>Help</b> menu; you will then not be notified of new versions.
+</li></ul>
+<h2>5. Email Inquiries</h2>
+<p>If you email us, we process your email address, message and attachments (such as error logs) to answer you, keep them for <b>3 years</b> as records of consumer inquiries and disputes, and then delete them permanently. The 3-year period follows Article 6 of the Enforcement Decree of the Act on the Consumer Protection in Electronic Commerce.</p>
+<p>In the Polar seller dashboard we can also see buyer email addresses, orders and license status, which we use for sales administration, refunds and inquiries. Under the same Article, contract, withdrawal, payment and supply records are kept for <b>5 years</b>. Data kept under law is not used for other purposes; files are deleted so they cannot be recovered and printouts are shredded.</p>
+<h2>6. Retention &amp; Deletion</h2>
+<p>Local settings and license data are deleted when you choose to delete user data in the Uninstaller, or by removing <code>%AppData%\MAs dir</code> and <code>%LocalAppData%\MAs dir</code>. The <b>trial start and last-run timestamps</b> remain, encrypted, in this PC's registry (<code>HKCU\Software\MAsDir\InstallState</code>) after uninstall to prevent repeated trials; deleting that key removes them. You can release a PC via <b>Help → License → Deactivate this PC</b> or the Polar customer portal.</p>
+<h2>7. Security</h2>
+<p>HTTPS for all transfers, device information sent only as a hash, and seller account access limited to the Publisher.</p>
+<h2>8. Your Rights</h2>
+<p>You may ask to access, correct, delete or suspend processing of your personal data by emailing masdir.app@gmail.com. We will verify your identity before acting. A legal representative or an authorized agent may make the same requests. Please provide your own information accurately and do not use another person's.</p>
+<h2>9. Privacy Officer</h2>
+<p>MA Studio Privacy Officer (customer support), masdir.app@gmail.com</p>
+<h2>10. Changes</h2>
+<p>Changes and their effective date are announced through app updates and the distribution page.</p>
+<ul>
+<li>2026-12-23: added third-party processing and international transfer, security, rights, privacy officer and email retention; Google and GitHub transfers, buyer data and legal retention basis.
+</li></ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAs dir — a file manager for working with several folders at once</title>
+<meta name="description" content="Split panes, integrated search and version cleanup. MAs dir is a file manager for Windows. 30-day free trial, one-time payment of US$7.49.">
+<style>
+  :root { --bg:#f7f7f5; --card:#ffffff; --ink:#1f2328; --sub:#5c636b; --line:#e2e2de; --accent:#1f6f72; --accent-ink:#ffffff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Pretendard","Segoe UI","Malgun Gothic",sans-serif; line-height:1.7; }
+  .wrap { max-width:920px; margin:0 auto; padding:0 20px; }
+  header { padding:64px 0 32px; text-align:center; }
+  h1 { font-size:clamp(28px,5vw,42px); line-height:1.3; margin:0 0 14px; }
+  h2 { font-size:24px; margin:56px 0 18px; }
+  h3 { font-size:17px; margin:0 0 6px; }
+  .lead { color:var(--sub); font-size:18px; margin:0 auto 28px; max-width:600px; }
+  .buttons { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:14px 26px; border-radius:8px; font-weight:700; text-decoration:none; border:1px solid var(--accent); color:var(--accent); background:var(--card); }
+  .btn.primary { background:var(--accent); color:var(--accent-ink); }
+  .note { font-size:14px; color:var(--sub); margin-top:12px; }
+  .shot { display:block; width:100%; height:auto; margin-top:40px; }
+  .logo { display:block; width:88px; height:88px; margin:0 auto 18px; }
+  .cards4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:18px; }
+  .cards4 figure { margin:0; } .cards4 img { display:block; box-sizing:border-box; width:100%; height:auto; aspect-ratio:4/5; object-fit:contain; padding:8px; background:#fff; border:1px solid #c4c4c0; } .cards4 figcaption { font-size:14px; color:var(--sub); text-align:center; margin-top:6px; }
+  @media (max-width:640px) { .cards4 { grid-template-columns:repeat(2,1fr); } }
+  .themes { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .themes figure { margin:0; }
+  .themes img { display:block; width:100%; height:auto; }
+  .themes figcaption { font-size:14px; color:var(--sub); text-align:center; margin-top:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; }
+  .card p { margin:0; color:var(--sub); }
+  .price { text-align:center; padding:32px 20px; }
+  .price strong { display:block; font-size:44px; line-height:1.2; }
+  .price ul { list-style:none; padding:0; margin:16px 0 22px; color:var(--sub); }
+  ol { padding-left:20px; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-bottom:10px; }
+  summary { font-weight:700; cursor:pointer; }
+  footer { margin-top:64px; padding:28px 0 40px; border-top:1px solid var(--line); color:var(--sub); font-size:14px; }
+  .lang { text-align:right; font-size:14px; padding-top:12px; } .lang a { color:var(--sub); }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <div class="lang"><a href="index.html">한국어</a></div>
+  <header>
+    <img class="logo" src="images/icon.png" alt="MAs dir icon">
+    <h1>Too many windows open<br>just to move files around?</h1>
+    <p class="lead">MAs dir is a Windows file manager that puts 2 or 3 folders on one screen, with search and version cleanup built in.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/masdir-app/masdir/releases/latest">Try free for 30 days</a>
+      <a class="btn" href="https://buy.polar.sh/polar_cl_0Q0LvKT1Yot0JRUH73cHnXrchxPOepZ7NEa8b3FtNVU">Buy for US$7.49</a>
+    </div>
+    <p class="note">Windows 64-bit &middot; One-time payment &middot; No subscription &middot; 2 PCs</p>
+    <a href="images/en/main.png"><img class="shot" src="images/en/main.png" alt="MAs dir: folder tree, two panes and a photo preview"></a>
+  </header>
+
+  <h2>Pick the theme you like</h2>
+  <div class="themes">
+    <figure><a href="images/en/studio.png"><img src="images/en/studio.png" alt="Studio Mint theme" loading="lazy"></a><figcaption>Studio Mint</figcaption></figure>
+    <figure><a href="images/en/atelier.png"><img src="images/en/atelier.png" alt="Warm Atelier theme" loading="lazy"></a><figcaption>Warm Atelier</figcaption></figure>
+    <figure><a href="images/en/plan_pure.png"><img src="images/en/plan_pure.png" alt="Pure Draft theme" loading="lazy"></a><figcaption>Pure Draft</figcaption></figure>
+    <figure><a href="images/en/plan_mint.png"><img src="images/en/plan_mint.png" alt="Drafting Teal theme" loading="lazy"></a><figcaption>Drafting Teal</figcaption></figure>
+    <figure><a href="images/en/plan_burgundy.png"><img src="images/en/plan_burgundy.png" alt="Burgundy Redline theme" loading="lazy"></a><figcaption>Burgundy Redline</figcaption></figure>
+    <figure><a href="images/en/cad.png"><img src="images/en/cad.png" alt="Obsidian Slate &middot; Dark theme" loading="lazy"></a><figcaption>Obsidian Slate &middot; Dark</figcaption></figure>
+    <figure><a href="images/en/dev_tokyo.png"><img src="images/en/dev_tokyo.png" alt="Seoul Night &middot; Dark theme" loading="lazy"></a><figcaption>Seoul Night &middot; Dark</figcaption></figure>
+    <figure><a href="images/en/dev_indigo.png"><img src="images/en/dev_indigo.png" alt="Precision Indigo &middot; Dark theme" loading="lazy"></a><figcaption>Precision Indigo &middot; Dark</figcaption></figure>
+    <figure><a href="images/en/dev_orange.png"><img src="images/en/dev_orange.png" alt="Tech Mono &middot; Dark theme" loading="lazy"></a><figcaption>Tech Mono &middot; Dark</figcaption></figure>
+  </div>
+
+  <h2>Less hassle every day</h2>
+  <div class="grid">
+    <div class="card"><h3>Split the window</h3><p>2 or 3 panes, side by side or stacked, with tabs. Drag and drop, or press F6 to copy to the other pane.</p></div>
+    <div class="card"><h3>Sort out "final_v2_really_final"</h3><p>Different versions of a file are grouped together. Only the files you pick are moved to a backup folder or the Recycle Bin.</p></div>
+    <div class="card"><h3>Find files</h3><p>Search the current folder, a drive or the whole PC. Patterns such as *.dwg or *.pdf work too.</p></div>
+    <div class="card"><h3>Preview without opening</h3><p>PDF, Excel, Word, PowerPoint, HWP and images appear in the side pane.</p></div>
+    <div class="card"><h3>Rename in bulk</h3><p>Check the new names before applying. Undo renames and moves with Ctrl+Z.</p></div>
+    <div class="card"><h3>Save mail attachments</h3><p>Drag attachments from Outlook straight into the folder you want. Webmail needs the browser extension.</p></div>
+  </div>
+
+  <div class="cards4">
+    <figure><a href="images/en/card_exif.png"><img src="images/en/card_exif.png" alt="View photo metadata (EXIF)" loading="lazy"></a><figcaption>View photo metadata (EXIF)</figcaption></figure>
+    <figure><a href="images/en/card_color.png"><img src="images/en/card_color.png" alt="Pick color codes from an image" loading="lazy"></a><figcaption>Pick color codes from an image</figcaption></figure>
+    <figure><a href="images/en/card_video.png"><img src="images/en/card_video.png" alt="Play video in the preview" loading="lazy"></a><figcaption>Play video in the preview</figcaption></figure>
+    <figure><a href="images/en/card_cleanup.png"><img src="images/en/card_cleanup.png" alt="Clean up duplicate versions" loading="lazy"></a><figcaption>Clean up duplicate versions</figcaption></figure>
+  </div>
+
+  <h2 id="price">Price</h2>
+  <div class="card price">
+    <strong>US$7.49</strong>
+    <span>Pay once</span>
+    <ul>
+      <li>One license for 2 PCs</li>
+      <li>No subscription</li>
+      <li>Try it free for 30 days, then decide</li>
+    </ul>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_0Q0LvKT1Yot0JRUH73cHnXrchxPOepZ7NEa8b3FtNVU">Buy now</a>
+    <p class="note">You receive a license key by email and enter it in the app. If you don't see it, please check your spam folder. Payment is processed by Polar, the merchant of record.</p>
+  </div>
+
+  <h2 id="download">How to install</h2>
+  <ol>
+    <li>Click <b>Try free for 30 days</b> and download the installer (MAsDir-Setup).</li>
+    <li>Run the file.</li>
+    <li>If the blue "Windows protected your PC" window appears, click <b>More info &rarr; Run anyway</b>.</li>
+  </ol>
+  <p class="note">Windows shows this notice for programs that are not yet widely used. Make sure the file came from this page before you run it.</p>
+
+  <h2>Questions</h2>
+  <details><summary>Do I have to give up Windows Explorer?</summary><p>No. You can use both. If you like, you can set MAs dir as the default file manager in Settings.</p></details>
+  <details><summary>Is there a monthly fee?</summary><p>No. You pay once.</p></details>
+  <details><summary>What happens after 30 days?</summary><p>Some features, such as copying, moving, deleting and preview, are limited. Browsing folders and opening files stay free, and your files are never locked.</p></details>
+  <details><summary>Can I get a refund?</summary><p>All features are free to try for 30 days, so please check that it suits you before paying. Ask within 14 days of purchase for a full refund; the license is then revoked. Your statutory consumer rights are not limited. See the <a href="eula_en.html">license agreement</a>.</p></details>
+
+  <footer>
+    MA Studio &middot; <a href="https://github.com/masdir-app/masdir">github.com/masdir-app/masdir</a><br>
+    Contact: masdir.app@gmail.com<br>
+    <a href="eula_en.html">License agreement</a> &middot; <a href="privacy_en.html">Privacy policy</a>
+  </footer>
+</div>
+</body>
+</html>

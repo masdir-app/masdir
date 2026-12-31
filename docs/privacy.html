@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 — MAs dir</title>
+<style>
+  body { margin:0; background:#f7f7f5; color:#1f2328; font-family:"Pretendard","Segoe UI","Malgun Gothic",sans-serif; line-height:1.75; }
+  main { max-width:760px; margin:0 auto; padding:24px 20px 60px; }
+  h1 { font-size:28px; } h2 { font-size:20px; margin-top:36px; } h3 { font-size:17px; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; min-width:560px; font-size:14px; background:#fff; }
+  th, td { border:1px solid #e2e2de; padding:8px 10px; text-align:left; vertical-align:top; }
+  code { font-size:13px; word-break:break-all; }
+  a { color:#1f6f72; }
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">&larr; 처음으로</a></p>
+<h1>MAs dir 개인정보처리방침</h1>
+<p><b>제품명</b>: MAs dir<br></p>
+<p><b>개인정보 보호 문의</b>: masdir.app@gmail.com<br></p>
+<p><b>개인정보 처리자</b>: MA Studio<br></p>
+<p><b>최종 수정일</b>: 2026-12-28</p>
+<hr>
+<h2>1. 기본 원칙 (최소 수집 및 텔레메트리 미사용)</h2>
+<p>MAs dir은 사용자의 파일 탐색기 내역, 파일 내용, 검색어, 즐겨찾기 목록 등을 외부 서버로 <b>전혀 수집·전송하지 않습니다.</b> 광고 SDK, 행동 분석 텔레메트리(Analytics), 크래시 자동 업로드 기능도 포함되어 있지 않습니다.</p>
+<h2>2. 처리하는 정보 및 수집 항목</h2>
+<p>현재 코드 기준 외부 서버와 통신하거나 로컬에 저장하는 데이터는 다음과 같습니다.</p>
+<div class="scroll"><table>
+<tr><th>구분</th><th>항목</th><th>저장/전송 방식</th><th>목적</th></tr>
+<tr><td><b>로컬 설정</b></td><td>UI 테마, 언어, 글꼴, 창 위치, 즐겨찾기, 탭 목록</td><td>사용자 PC 로컬 (<code>%AppData%\MAs dir\settings.json</code>)</td><td>앱 환경 설정 유지 (외부 전송 없음)</td></tr>
+<tr><td><b>체험/라이선스 (로컬)</b></td><td>최초 실행 시각, 최근 확인 시각, 라이선스 상태(암호화)</td><td>사용자 PC 로컬 (<code>HKCU\Software\MAsDir\InstallState</code>, <code>%LocalAppData%\MAs dir\trial.dat</code>, <code>license.dat</code>)</td><td>무료 체험 기간 및 정품 상태 유지</td></tr>
+<tr><td><b>라이선스 인증·검증·해제 시 (외부 전송)</b></td><td>입력한 라이선스 키(<code>key</code>), 배포자 조직 ID(<code>organization_id</code>), 활성화 ID(<code>activation_id</code>), 기기 라벨(<code>label</code>, 해시 앞 6자리 기반), <b>단방향 해시 기기 식별자(<code>meta.device_hash</code>)</b>, 앱 식별자(<code>meta.app</code>)</td><td>Polar.sh API (<code>https://api.polar.sh/v1/customer-portal/license-keys/...</code>) <i>(정식 빌드에서 <code>PolarOrganizationId</code>가 설정된 인증/검증/해제 시에만 전송)</i></td><td>구매한 라이선스에 명시된 허용 대수 관리 및 키 유효성 검증</td></tr>
+<tr><td><b>자동 업데이트 확인 시 (외부 요청)</b></td><td>현재 앱 버전 헤더(<code>User-Agent: MAsDir/x.x.x.x</code>). 접속 과정에서 IP 주소가 GitHub에 전달됩니다.</td><td>HTTPS <code>GET</code> 요청 (<code>AppConfig.UpdateManifestUrl</code> 설정 시, HTTPS 리다이렉트만 허용)</td><td>새 버전 확인 및 다운로드</td></tr>
+<tr><td><b>이메일 문의 시</b></td><td>이메일 주소, 문의 내용, 첨부한 파일(오류 기록 등)</td><td>사용자가 직접 보내는 이메일</td><td>문의·환불·인증 해제 처리</td></tr>
+<tr><td><b>구매 시 (배포 주체가 조회)</b></td><td>구매자 이메일, 주문 내역, 라이선스 상태</td><td>Polar 판매자 화면에서 조회</td><td>판매 관리, 환불·문의 처리</td></tr>
+</table></div>
+<ul>
+<li><b>기기 식별자 처리</b>: Windows <code>MachineGuid</code>와 사용자 <code>SID</code>만 결합하여 <b>원래 값을 직접 알 수 없도록 SHA-256으로 변환한 값</b>(<code>meta.device_hash</code>)을 전송합니다. 컴퓨터 이름 원문, 계정명, 파일 경로는 전송하지 않습니다.
+</li>
+<li><b>로컬 연동 기능</b>:
+<ul>
+<li><b>AI 연동(MCP)</b>: 로컬 Named Pipe(<code>MAsDir_MCP_Pipe</code>, 현재 사용자 SID 접근 제한) 및 AI 프로그램이 실행하는 연결 모드(<code>MAs dir.exe --mcp</code>)의 표준 입출력으로만 동작하며 외부 네트워크를 사용하지 않습니다.
+</li>
+<li><b>웹메일 드래그 확장 프로그램 (<code>MAs dir Web Drop</code>)</b>: 필수 권한(<code>host_permissions</code> / <code>content_scripts</code>)은 <b>웹메일 6종</b>(<code>mail.google.com</code>, <code>mail.naver.com</code>, <code>mail.daum.net</code>, <code>mail.kakao.com</code>, <code>outlook.office.com</code>, <code>outlook.live.com</code> 및 관련 첨부 CDN)과 <b>로컬 루프백(<code>127.0.0.1:47921</code>)</b>으로만 제한됩니다. <code>https://<i>/</i></code>는 <b>선택 권한(<code>optional_host_permissions</code>)</b> 으로, 사용자가 그 외 웹페이지에서 첨부 드래그를 사용하고자 별도로 허용한 경우에만 동작하며, 내려받은 첨부는 외부 서버를 거치지 않고 사용자 PC의 <code>127.0.0.1:47921</code>로만 전달됩니다.
+</li></ul>
+</li></ul>
+<h2>3. 결제 정보</h2>
+<p>유료 라이선스 구매 시 입력하시는 이름·이메일·결제 수단·영수증 정보는 외부 결제 플랫폼(Polar.sh, 판매 대행자)이 직접 처리·보관합니다. MAs dir 데스크톱 앱은 신용카드 번호 등 결제 민감정보에 접근하거나 저장하지 않습니다. 배포 주체는 판매 관리와 문의 처리를 위해 Polar 판매자 화면에서 구매자 이메일·주문 내역·라이선스 상태를 확인할 수 있습니다.</p>
+<h2>4. 처리 위탁 및 국외 이전</h2>
+<p>아래와 같이 개인정보가 국외로 이전됩니다. 이전 근거는 모두 「개인정보 보호법」 제28조의8 제1항 제3호(계약의 체결·이행에 필요한 처리 위탁·보관)입니다.</p>
+<h3>4-1. Polar (결제·라이선스)</h3>
+<ul>
+<li><b>받는 자</b>: Polar Software, Inc. (privacy@polar.sh)
+</li>
+<li><b>이전 국가</b>: 미국 등 Polar가 서버를 운영하는 국가
+</li>
+<li><b>항목</b>: 라이선스 키, 조직 ID, 활성화 ID, 기기 라벨, 기기 식별 해시, 앱 식별자
+</li>
+<li><b>이전 시기·방법</b>: 키 등록·확인·해제 때 HTTPS로 전송
+</li>
+<li><b>이용 목적</b>: 라이선스 발급·확인, 허용 대수 관리
+</li>
+<li><b>보유 기간</b>: 라이선스 제공 계약 기간과 종료 후 3년 (법령상 더 긴 보관 의무가 있으면 그 기간)
+</li>
+<li><b>거부 방법과 효과</b>: 키를 등록하지 않거나 문의 이메일로 중단을 요청할 수 있습니다. 이 경우 정품 기능은 사용할 수 없으며, 체험 기간과 무료 기능은 사용할 수 있습니다.
+</li></ul>
+<h3>4-2. Google (문의 이메일 보관)</h3>
+<ul>
+<li><b>받는 자</b>: Google LLC (개인정보 문의: https://policies.google.com/privacy)
+</li>
+<li><b>이전 국가</b>: 미국 등 Google 데이터센터가 있는 국가
+</li>
+<li><b>항목</b>: 이메일 주소, 문의 내용, 첨부 파일
+</li>
+<li><b>이전 시기·방법</b>: 문의 메일을 주고받을 때 네트워크로 전송
+</li>
+<li><b>이용 목적</b>: 문의·환불·인증 해제 처리용 메일 보관(Gmail)
+</li>
+<li><b>보유 기간</b>: 3년
+</li>
+<li><b>거부 방법과 효과</b>: 문의 메일을 보내지 않으면 됩니다. 이 경우 이메일 문의 처리를 받을 수 없습니다.
+</li></ul>
+<h3>4-3. GitHub (업데이트 확인)</h3>
+<ul>
+<li><b>받는 자</b>: GitHub, Inc. (privacy@github.com)
+</li>
+<li><b>이전 국가</b>: 미국
+</li>
+<li><b>항목</b>: IP 주소, 앱 버전 정보
+</li>
+<li><b>이전 시기·방법</b>: 업데이트를 확인하거나 내려받을 때 HTTPS로 전송
+</li>
+<li><b>이용 목적</b>: 새 버전 확인과 설치 파일 제공
+</li>
+<li><b>보유 기간</b>: GitHub의 개인정보 처리 방침에 따름
+</li>
+<li><b>거부 방법과 효과</b>: <b>[도움말 → 자동 업데이트 확인]</b> 을 끄면 자동 확인을 하지 않습니다. 이 경우 새 버전 알림을 받지 못합니다.
+</li></ul>
+<h2>5. 보관 기간 및 파기</h2>
+<ol>
+<li>로컬 설정·라이선스 정보는 사용자가 프로그램을 제거하면서 사용자 데이터 삭제를 선택하거나 해당 폴더(<code>%AppData%\MAs dir</code>, <code>%LocalAppData%\MAs dir</code>)를 삭제하면 파기됩니다. 다만 <b>무료 체험 시작·최근 실행 시각 기록</b>은 체험 기간의 반복 이용을 막기 위해 제거 후에도 이 PC의 레지스트리(<code>HKCU\Software\MAsDir\InstallState</code>)에 암호화된 상태로 남으며, 이 항목을 직접 삭제하면 파기됩니다.
+</li>
+<li>Polar.sh 측 라이선스 활성화 내역은 <b>[도움말 → 라이선스 → 이 PC 인증 해제]</b>, Polar.sh 고객 포털 또는 문의 이메일로 해제·삭제를 요청할 수 있습니다.
+</li>
+<li>이메일 문의 내용은 「전자상거래 등에서의 소비자보호에 관한 법률 시행령」 제6조에 따라 소비자 불만·분쟁 처리 기록으로 <b>3년</b> 보관한 뒤 복구할 수 없도록 삭제합니다.
+</li>
+<li>구매자 이메일·주문 내역은 같은 조에 따라 계약·청약철회 기록과 대금결제·공급 기록으로 <b>5년</b> 보관합니다. 법령에 따라 보존하는 정보는 다른 목적으로 쓰지 않으며, 파일은 복구할 수 없도록 삭제하고 출력물은 파쇄합니다.
+</li></ol>
+<h2>6. 안전성 확보 조치</h2>
+<ul>
+<li>외부 전송 구간 암호화(HTTPS)
+</li>
+<li>기기 정보는 해시로 변환해 전송
+</li>
+<li>판매자 계정 접근 권한은 배포 주체 본인으로 제한
+</li></ul>
+<h2>7. 이용자의 권리와 행사 방법</h2>
+<p>이용자는 자신의 개인정보에 대해 <b>열람, 정정, 삭제, 처리 정지</b>를 요청할 수 있습니다. masdir.app@gmail.com 으로 요청하시면 본인 확인 후 처리합니다. 법정대리인이나 위임을 받은 사람도 같은 방법으로 요청할 수 있습니다. 이용자는 다른 사람의 정보를 도용하지 않고 본인의 정보를 정확하게 알려야 합니다.</p>
+<p>개인정보 침해에 대한 상담이 필요하면 개인정보침해신고센터(국번 없이 118) 또는 개인정보분쟁조정위원회(1833-6972)에 문의할 수 있습니다.</p>
+<h2>8. 개인정보 보호책임자</h2>
+<ul>
+<li><b>담당</b>: MA Studio 개인정보 보호책임자 (고객지원 담당)
+</li>
+<li><b>연락처</b>: masdir.app@gmail.com
+</li></ul>
+<h2>9. 방침의 변경</h2>
+<p>이 방침이 바뀌면 앱 업데이트와 배포 페이지에 변경 내용과 시행일을 알립니다.</p>
+<ul>
+<li>2026-12-23: 처리 위탁·국외 이전, 안전성 확보 조치, 권리 행사 방법, 보호책임자, 문의 이메일 보관 항목 추가, Google·GitHub 국외 이전, 구매자 정보 항목, 보존 근거 추가
+</li></ul>
+</main>
+</body>
+</html>
