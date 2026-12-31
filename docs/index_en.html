@@ -63,6 +63,8 @@
       <a class="btn" href="https://buy.polar.sh/polar_cl_0Q0LvKT1Yot0JRUH73cHnXrchxPOepZ7NEa8b3FtNVU">Buy for US$7.49</a>
     </div>
     <p class="note">Windows 64-bit &middot; One-time payment &middot; No subscription &middot; 2 PCs</p>
+    <p class="note" id="ver" hidden></p>
+    <script>fetch("https://api.github.com/repos/masdir-app/masdir/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(j){var v=j&&/^v(\d+(\.\d+){1,3})$/.exec(j.tag_name||"");if(!v)return;var e=document.getElementById("ver");e.textContent="Latest version "+v[1];e.hidden=false}).catch(function(){})</script>
     <a href="images/en/main.png"><img class="shot" src="images/en/main.png" alt="MAs dir: folder tree, two panes and a photo preview"></a>
   </header>
 
