@@ -5,7 +5,7 @@
 A file manager for Windows (64-bit)
 
 <p>
-  <a href="https://github.com/masdir-app/masdir/releases/latest"><img src="docs/images/btn/try_en.png" alt="Try free for 30 days" height="52"></a>
+  <a href="https://github.com/masdir-app/masdir/releases/latest/download/MAsDir-Setup.exe"><img src="docs/images/btn/try_en.png" alt="Try free for 30 days" height="52"></a>
   <a href="https://buy.polar.sh/polar_cl_0Q0LvKT1Yot0JRUH73cHnXrchxPOepZ7NEa8b3FtNVU"><img src="docs/images/btn/buy_en.png" alt="Buy for US$7.49" height="52"></a>
   <a href="https://masdir-app.github.io/masdir/index_en.html"><img src="docs/images/btn/page_en.png" alt="Product page" height="52"></a>
 </p>
@@ -58,7 +58,7 @@ masdir.app@gmail.com
 Windows용 파일 관리자 (64비트)
 
 <p>
-  <a href="https://github.com/masdir-app/masdir/releases/latest"><img src="docs/images/btn/try_ko.png" alt="30일 무료로 써 보기" height="52"></a>
+  <a href="https://github.com/masdir-app/masdir/releases/latest/download/MAsDir-Setup.exe"><img src="docs/images/btn/try_ko.png" alt="30일 무료로 써 보기" height="52"></a>
   <a href="https://buy.polar.sh/polar_cl_0Q0LvKT1Yot0JRUH73cHnXrchxPOepZ7NEa8b3FtNVU"><img src="docs/images/btn/buy_ko.png" alt="9,900원에 구매" height="52"></a>
   <a href="https://masdir-app.github.io/masdir/?lang=ko"><img src="docs/images/btn/page_ko.png" alt="소개 페이지" height="52"></a>
 </p>
