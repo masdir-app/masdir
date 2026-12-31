@@ -35,7 +35,7 @@ A file manager for Windows (64-bit)
 ![Warm Atelier light theme](docs/images/en/atelier.png)
 
 ## Download
-Get `MAsDir-Setup-<version>.exe` from the [latest release](https://github.com/masdir-app/masdir/releases/latest).
+Download [MAsDir-Setup.exe](https://github.com/masdir-app/masdir/releases/latest/download/MAsDir-Setup.exe).
 
 If Windows shows "Windows protected your PC", click **More info → Run anyway**. The installer is not code-signed yet.
 
@@ -72,7 +72,7 @@ Windows용 파일 관리자 (64비트)
 - 6개 언어
 
 ### 내려받기
-[최신 버전](https://github.com/masdir-app/masdir/releases/latest)에서 `MAsDir-Setup-버전.exe`를 받으세요.
+[MAsDir-Setup.exe 내려받기](https://github.com/masdir-app/masdir/releases/latest/download/MAsDir-Setup.exe)
 
 설치할 때 "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 눌러 주세요. 아직 코드 서명을 하지 않아 나오는 안내입니다.
 
