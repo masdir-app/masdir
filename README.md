@@ -10,6 +10,8 @@ A file manager for Windows (64-bit)
   <a href="https://masdir-app.github.io/masdir/index_en.html"><img src="docs/images/btn/page_en.png" alt="Product page" height="52"></a>
 </p>
 
+![Latest version](https://img.shields.io/github/v/release/masdir-app/masdir?label=version)
+
 ![MAs dir main window](docs/images/en/main.png)
 
 ![Version cleanup](docs/images/en/card_cleanup.png)
@@ -62,6 +64,8 @@ Windows용 파일 관리자 (64비트)
   <a href="https://buy.polar.sh/polar_cl_0Q0LvKT1Yot0JRUH73cHnXrchxPOepZ7NEa8b3FtNVU"><img src="docs/images/btn/buy_ko.png" alt="9,900원에 구매" height="52"></a>
   <a href="https://masdir-app.github.io/masdir/?lang=ko"><img src="docs/images/btn/page_ko.png" alt="소개 페이지" height="52"></a>
 </p>
+
+![최신 버전](https://img.shields.io/github/v/release/masdir-app/masdir?label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84)
 
 ![MAs dir 메인 화면](docs/images/ko/main.png)
 
